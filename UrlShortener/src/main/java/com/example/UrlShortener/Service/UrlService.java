@@ -25,13 +25,21 @@ public class UrlService {
             {
                 return existingObject.getShortCode();
             }
-            else
-            {
-                existingObject.setStatus("Expired");
-                urlRepository.save(existingObject);
-            }
+            // else
+            // {
+            //     existingObject.setStatus("Expired");
+            //     urlRepository.save(existingObject);
+            // }
         }
-        String shortCode = Utility.generateShortCode();
+        String shortCode = null;
+        while(true)
+        {
+            shortCode = Utility.generateShortCode();
+            if(urlRepository.findByShortCode(shortCode) == null)
+            {
+                break;
+            }
+        }        
         LocalDateTime now = LocalDateTime.now();
         // LocalDateTime expirationTime = now.plusDays(30);
         LocalDateTime expirationTime = now.plusMinutes(5);

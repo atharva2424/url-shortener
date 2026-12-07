@@ -15,7 +15,7 @@ import com.example.UrlShortener.Utility.Utility;
 
 @CrossOrigin(origins = "*")
 @RestController
-@RequestMapping("/api/url")
+@RequestMapping("/url")
 public class UrlController {
     @Autowired
     private UrlService urlService;
